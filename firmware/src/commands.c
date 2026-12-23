@@ -210,8 +210,12 @@ static void handle_trigger(int argc, char *argv[])
 
     for (int i = 0; i < hebtn_keynum(); i++) {
         if (all_key || (i == key)) {
+// Workaround for https://gcc.gnu.org/bugzilla/show_bug.cgi?id=116307
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wstringop-overflow"
             voltex_cfg->trigger.on[i] = on;
             voltex_cfg->trigger.off[i] = off;
+#pragma GCC diagnostic pop
         }
     }
     config_changed();
